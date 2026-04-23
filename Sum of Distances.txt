@@ -1,0 +1,18 @@
+from collections import defaultdict
+class Solution:
+    def distance(self, nums: List[int]) -> List[int]:
+        pos = defaultdict(list)
+        for i, num in enumerate(nums):
+            pos[num].append(i)
+        res = [0] * len(nums)
+        for indices in pos.values():
+            prefix = [0]
+            for x in indices:
+                prefix.append(prefix[-1] + x)
+            n = len(indices)
+            for i, x in enumerate(indices):
+                left = i * x - prefix[i]
+                right = (prefix[n] - prefix[i+1]) - (n-i-1)*x
+                res[x] = left + right
+        return res
+        
